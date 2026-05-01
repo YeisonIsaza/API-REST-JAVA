@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Productos | Dashboard</title>
+    <style>
+        /* Configuración Base */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f8f9fa;
+            color: #2d3436;
+        }
+
+        /* Barra de navegación superior */
+        .navbar {
+            background: #ffffff;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .navbar h1 {
+            font-size: 1.25rem;
+            margin: 0;
+            color: #764ba2;
+            font-weight: 700;
+        }
+
+        .btn-logout {
+            text-decoration: none;
+            color: #e74c3c;
+            font-weight: 600;
+            padding: 8px 16px;
+            border: 1px solid #e74c3c;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-logout:hover {
+            background: #e74c3c;
+            color: #fff;
+        }
+
+        /* Contenedor Principal */
+        .container {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .header-section {
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 1rem;
+        }
+
+        /* Grid de Productos */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        /* Estilo de Tarjetas de Producto */
+        .product-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid #f0f0f0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        .product-card h3 {
+            margin-top: 0;
+            font-size: 1.1rem;
+            color: #2d3436;
+        }
+
+        .product-card .price {
+            font-size: 1.25rem;
+            color: #27ae60;
+            font-weight: 700;
+            display: block;
+            margin: 1rem 0;
+        }
+
+        .product-card .category {
+            background: #f1f2f6;
+            color: #747d8c;
+            font-size: 0.75rem;
+            padding: 4px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        /* Botones de acción */
+        .btn-action {
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+            padding: 10px;
+            background: #764ba2;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <h1>Inventory Pro</h1>
+    <a href="/logout" class="btn-logout">Cerrar Sesión</a>
+</nav>
+
+<div class="container">
+    <div class="header-section">
+        <h2>Catálogo de Productos</h2>
+        <p>Visualización en tiempo real desde la API</p>
+    </div>
+
+    <div id="product-list" class="product-grid">
+        <div class="product-card">
+            <span class="category">Electrónica</span>
+            <h3>Monitor 4K Ultra Slim</h3>
+            <span class="price">$350.00</span>
+            <a href="#" class="btn-action">Ver Detalles</a>
+        </div>
+
+        <div class="product-card">
+            <span class="category">Accesorios</span>
+            <h3>Teclado Mecánico RGB</h3>
+            <span class="price">$85.00</span>
+            <a href="#" class="btn-action">Ver Detalles</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

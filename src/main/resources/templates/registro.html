@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro | Crear Cuenta</title>
+    <style>
+        /* Estilos generales con gradiente (Azul a Turquesa para diferenciar del login) */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: #333;
+        }
+
+        /* Contenedor principal */
+        .register-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        h2 {
+            margin-bottom: 0.5rem;
+            color: #2d3436;
+            font-weight: 700;
+        }
+
+        p.subtitle {
+            color: #636e72;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Estilo de los inputs */
+        .input-group {
+            margin-bottom: 1.2rem;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="email"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #dfe6e9;
+            border-radius: 8px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            border-color: #4facfe;
+            box-shadow: 0 0 8px rgba(79, 172, 254, 0.3);
+        }
+
+        /* Botón de acción principal */
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #4facfe;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #00c6ff;
+            box-shadow: 0 5px 15px rgba(0, 198, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Enlace para volver al Login */
+        .login-link {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: #636e72;
+        }
+
+        .login-link a {
+            color: #4facfe;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="register-container">
+    <h2>Crear Cuenta</h2>
+    <p class="subtitle">Únete a nuestra plataforma hoy mismo</p>
+
+    <form action="/registro" method="post">
+        <div class="input-group">
+            <input type="text" name="username" placeholder="Nombre de usuario" required>
+        </div>
+
+        <div class="input-group">
+            <input type="password" name="password" placeholder="Contraseña segura" required>
+        </div>
+
+        <button type="submit">Finalizar Registro</button>
+    </form>
+
+    <div class="login-link">
+        ¿Ya tienes una cuenta? <a href="/login">Inicia Sesión</a>
+    </div>
+</div>
+
+</body>
+</html>

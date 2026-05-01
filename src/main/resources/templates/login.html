@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Portal de Acceso</title>
+  <style>
+    /* Estilos generales con gradiente moderno */
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #333;
+    }
+
+    /* Contenedor con efecto de cristal (Glassmorphism) */
+    .login-container {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 2.5rem;
+      border-radius: 15px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .login-container:hover {
+      transform: translateY(-5px);
+    }
+
+    h2 {
+      margin-bottom: 1.5rem;
+      color: #4a4a4a;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+    }
+
+    /* Estilo de los inputs */
+    .input-group {
+      margin-bottom: 1.2rem;
+      text-align: left;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #eee;
+      border-radius: 8px;
+      font-size: 1rem;
+      box-sizing: border-box; /* Crucial para que el padding no desborde el ancho */
+      outline: none;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    input:focus {
+      border-color: #764ba2;
+      box-shadow: 0 0 8px rgba(118, 75, 162, 0.2);
+    }
+
+    /* Botón con estilo "Old Money" formal pero moderno */
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #764ba2;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.3s ease, letter-spacing 0.3s ease;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #5a3782;
+      letter-spacing: 1px;
+    }
+
+    /* Enlace de recuperación (opcional) */
+    .footer-links {
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+    }
+
+    .footer-links a {
+      color: #764ba2;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+<div class="login-container">
+  <h2>Bienvenido</h2>
+  <form action="/login" method="post">
+    <div class="input-group">
+      <input type="text" name="username" placeholder="Usuario" required>
+    </div>
+    <div class="input-group">
+      <input type="password" name="password" placeholder="Contraseña" required>
+    </div>
+    <button type="submit">Entrar al Sistema</button>
+  </form>
+
+  <div class="footer-links">
+    <a href="#">¿Olvidaste tu contraseña?</a>
+  </div>
+</div>
+
+</body>
+</html>

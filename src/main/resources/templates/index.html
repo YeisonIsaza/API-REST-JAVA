@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | MyStore Elite</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --dark: #0f172a;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at top right, #1e293b, #0f172a);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        nav {
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 800; }
+        .logo span { color: var(--gold); }
+        .logout { color: #ff4757; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+
+        /* Main Layout */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .panel {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+        }
+
+        h2 { border-bottom: 1px solid var(--border); padding-bottom: 10px; font-size: 1.2rem; }
+
+        /* Lista de Productos */
+        .product-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255,255,255,0.03);
+            margin-bottom: 10px;
+            padding: 1rem;
+            border-radius: 12px;
+            border: 1px solid transparent;
+            transition: 0.3s;
+        }
+
+        .product-item:hover { border-color: var(--gold); }
+        .price { color: var(--gold); font-weight: 600; }
+
+        /* Botones */
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-add { background: var(--gold); color: black; }
+        .btn-add:hover { transform: scale(1.05); }
+        .btn-delete { background: transparent; color: #ff4757; border: 1px solid #ff4757; margin-left: 5px; }
+
+        /* Formulario Crear */
+        form { display: flex; gap: 10px; margin-top: 2rem; }
+        input {
+            background: rgba(0,0,0,0.2);
+            border: 1px solid var(--border);
+            padding: 12px;
+            border-radius: 8px;
+            color: white;
+            flex: 1;
+        }
+        input:focus { outline: none; border-color: var(--gold); }
+
+        /* Carrito */
+        .cart-item {
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            color: #94a3b8;
+        }
+
+        .pay-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px dashed var(--border);
+        }
+
+        .total { font-size: 1.5rem; font-weight: 800; display: block; margin-bottom: 15px; }
+        .btn-pay { width: 100%; padding: 15px; background: #27ae60; color: white; font-size: 1.1rem; }
+        .btn-pay:hover { background: #2ecc71; box-shadow: 0 0 20px rgba(39, 174, 96, 0.4); }
+
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">MY<span>STORE</span></div>
+    <a href="/logout" class="logout">Cerrar Sesión</a>
+</nav>
+
+<div class="main-grid">
+    <div class="panel">
+        <h2>Inventario de Productos</h2>
+        <div id="lista-productos">
+        </div>
+
+        <form id="form-crear">
+            <input type="text" id="nombre" placeholder="Nombre del producto" required>
+            <input type="number" id="precio" placeholder="Precio ($)" required>
+            <button type="submit" class="btn btn-add">Crear</button>
+        </form>
+    </div>
+
+    <div class="panel">
+        <h2>Tu Carrito</h2>
+        <div id="items-carrito">
+            <p style="color: #64748b;">No hay productos seleccionados.</p>
+        </div>
+
+        <div class="pay-section">
+            <span class="total">Total: <span id="total-val">$0</span></span>
+            <button class="btn btn-pay" onclick="pagar()">PAGAR AHORA</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const API_URL = 'http://localhost:8080/api/productos';
+    let carrito = [];
+
+    // 1. Obtener y mostrar productos
+    async function cargarProductos() {
+        const res = await fetch(API_URL).catch(() => null);
+        let productos = res ? await res.json() : [
+            {id: 1, nombre: "Reloj Tissot", precio: 350},
+            {id: 2, nombre: "Cadena de Oro", precio: 1200}
+        ];
+
+        const container = document.getElementById('lista-productos');
+        container.innerHTML = '';
+
+        productos.forEach(p => {
+            container.innerHTML += `
+                <div class="product-item">
+                    <div>
+                        <strong>${p.nombre}</strong><br>
+                        <span class="price">$${p.precio}</span>
+                    </div>
+                    <div>
+                        <button class="btn btn-add" onclick="agregarAlCarrito('${p.nombre}', ${p.precio})">Seleccionar</button>
+                        <button class="btn btn-delete" onclick="eliminarProducto(${p.id})">✖</button>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    // 2. Crear producto
+    document.getElementById('form-crear').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const nombre = document.getElementById('nombre').value;
+        const precio = document.getElementById('precio').value;
+
+        await fetch(API_URL, {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ nombre, precio })
+        }).catch(() => alert("Simulado: Producto creado (Conecta tu backend)"));
+
+        document.getElementById('form-crear').reset();
+        cargarProductos();
+    });
+
+    // 3. Lógica del Carrito
+    function agregarAlCarrito(nombre, precio) {
+        carrito.push({ nombre, precio });
+        actualizarCarrito();
+    }
+
+    function actualizarCarrito() {
+        const container = document.getElementById('items-carrito');
+        const totalEl = document.getElementById('total-val');
+        container.innerHTML = '';
+
+        let total = 0;
+        carrito.forEach((item, index) => {
+            total += parseFloat(item.precio);
+            container.innerHTML += `
+                <div class="cart-item">
+                    <span>${item.nombre}</span>
+                    <span>$${item.precio}</span>
+                </div>
+            `;
+        });
+
+        totalEl.innerText = `$${total.toLocaleString()}`;
+        if(carrito.length === 0) container.innerHTML = '<p style="color: #64748b;">No hay productos.</p>';
+    }
+
+    function pagar() {
+        if(carrito.length === 0) return alert("El carrito está vacío");
+        alert("¡Pago Procesado con Éxito!");
+        carrito = [];
+        actualizarCarrito();
+    }
+
+    async function eliminarProducto(id) {
+        await fetch(`${API_URL}/${id}`, { method: 'DELETE' }).catch(() => {});
+        cargarProductos();
+    }
+
+    cargarProductos();
+</script>
+
+</body>
+</html>
